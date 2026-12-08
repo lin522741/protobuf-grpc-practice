@@ -1,0 +1,6 @@
+﻿python 3.13.16
+grpcio 1.86.0
+protobuf 7.36.2
+fastapi 0.165.2
+uvicorn 0.56.0
+pytest 9.2.0

@@ -1,0 +1,28 @@
+name: grpc-marketplace
+
+services:
+  recommendations:
+    build:
+      context: .
+      dockerfile: recommendations/Dockerfile
+    image: recommendations
+    healthcheck:
+      # gRPC-сервер не отдаёт HTTP-эндпоинт, поэтому проверяем, что порт открыт
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 50051), 2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  marketplace:
+    build:
+      context: .
+      dockerfile: marketplace/Dockerfile
+    image: marketplace
+    environment:
+      RECOMMENDATIONS_HOST: recommendations
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      recommendations:
+        condition: service_healthy

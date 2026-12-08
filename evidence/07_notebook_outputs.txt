@@ -1,0 +1,322 @@
+--- cell 2 [stdout] ---
+Note: you may need to restart the kernel to use updated packages.
+
+--- cell 3 [stdout] ---
+Рабочий каталог: C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\notebook\grpc_practice
+grpcio: 1.86.0 | protobuf: 7.36.2
+
+--- cell 5 [stdout] ---
+Overwriting protos/library/v1/library.proto
+
+--- cell 7 [stdout] ---
+['library_pb2.py']
+
+--- cell 9 [stdout] ---
+id: 1
+title: "Solaris"
+authors {
+  name: "Stanisław Lem"
+  birth_year: 1921
+}
+genre: GENRE_FICTION
+attributes {
+  key: "publisher"
+  value: "MON"
+}
+attributes {
+  key: "language"
+  value: "pl"
+}
+published_at {
+  seconds: -283996800
+}
+isbn: "978-0-15-602760-1"
+
+
+--- cell 11 [stdout] ---
+bytes 100 байт
+08 01 12 07 53 6f 6c 61 72 69 73 1a 13 0a 0e 53 74 61 6e 69 73 c5 82 61 77 20 4c 65 6d 10 81 0f 20 01 2a 10 0a 09 70 75 62 6c 69 73 68 65 72 12 03 4d 4f 4e 2a 0e 0a 08 6c 61 6e 67 75 61 67 65 12 02 70 6c 32 0b 08 80 9b ca f8 fe ff ff ff ff 01 3a 11 39 37 38 2d 30 2d 31 35 2d 36 30 32 37 36 30 2d 31
+Объекты равны: True
+Заголовок после разбора: Solaris
+
+--- cell 13 [stdout] ---
+{"id": "1", "title": "Solaris", "authors": [{"name": "Stanis\u0142aw Lem", "birthYear": 1921}], "genre": "GENRE_FICTION", "attributes": {"language": "pl", "publisher": "MON"}, "publishedAt": "1961-01-01T00:00:00Z", "isbn": "978-0-15-602760-1"}
+
+JSON:     243 байт
+protobuf: 100 байт
+1961-01-01T00:00:00Z
+
+--- cell 15 [stdout] ---
+protobuf:   49566 байт
+JSON:      152597 байт  (в 3.1 раза больше)
+
+--- cell 15 [stdout] ---
+
+Сериализация: protobuf 0.341 мс, json 3.696 мс
+Разбор:        protobuf 0.814 мс, json 3.096 мс
+
+--- cell 17 [stdout] ---
+'' 0 0 [] {}
+Пустое сообщение занимает 0 байт
+published_at задано? False
+birth_year задано? False
+birth_year задано после присваивания 0? True
+ValueError: Field library.v1.Book.title does not have presence.
+
+--- cell 19 [stdout] ---
+Задано: isbn
+Задано: ebook_url | isbn теперь: ''
+                      '1' → TypeError: 'str' object cannot be interpreted as an integer
+   1180591620717411303424 → ValueError: Value out of range: 1180591620717411303424
+                      1.5 → TypeError: 'float' object cannot be interpreted as an integer
+TypeError: Fail to convert to Timestamp. Expected a datetime object got Timestamp
+1970-01-01 00:00:00
+
+--- cell 21 [stdout] ---
+поле  1  VARINT  1
+поле  2  LEN     b'Solaris'
+поле  3  LEN     b'\n\x0eStanis\xc5\x82aw Lem\x10\x81\x0f'
+поле  4  VARINT  1
+поле  5  LEN     b'\n\tpublisher\x12\x03MON'
+поле  5  LEN     b'\n\x08language\x12\x02pl'
+поле  6  LEN     b'\x08\x80\x9b\xca\xf8\xfe\xff\xff\xff\xff\x01'
+поле  7  LEN     b'978-0-15-602760-1'
+
+--- cell 23 [stdout] ---
+  поле  1  LEN     b'Stanis\xc5\x82aw Lem'
+  поле  2  VARINT  1921
+
+--- cell 25 [stdout] ---
+Writing protos/encoding_demo.proto
+
+--- cell 26 [stdout] ---
+a = 150                   3 байт: 08 96 01
+b = 'testing'             9 байт: 12 07 74 65 73 74 69 6e 67
+negative = -1 (int32)    11 байт: 18 ff ff ff ff ff ff ff ff ff 01
+zigzag = -1 (sint32)      2 байт: 20 01
+zigzag = 1 (sint32)       2 байт: 20 02
+nums = [1, 2, 300]        6 байт: 2a 04 01 02 ac 02
+
+--- cell 28 [stdout] ---
+Writing protos/evolution/v1/user.proto
+
+--- cell 29 [stdout] ---
+Writing protos/evolution/v2/user.proto
+
+--- cell 30 [stdout] ---
+v1 читает данные v2: id: 1
+name: "Ann"
+
+email старому коду неизвестен, но сохранён: True
+После пересылки через старый код: id: 1
+name: "Ann"
+email: "ann@example.com"
+
+v2 читает данные v1: id: 2
+name: "Bob"
+ email = ''
+
+--- cell 32 [stdout] ---
+id = 3 | name = 0
+
+--- cell 34 [stdout] ---
+Writing protos/helloworld.proto
+
+--- cell 36 [stdout] ---
+['helloworld_pb2.py', 'helloworld_pb2.pyi', 'helloworld_pb2_grpc.py']
+
+--- cell 37 [stdout] ---
+['GRPC_GENERATED_VERSION', 'GRPC_VERSION', 'Greeter', 'GreeterServicer', 'GreeterStub', 'add_GreeterServicer_to_server', 'first_version_is_lower', 'grpc', 'helloworld__pb2', 'warnings']
+
+--- cell 39 [stdout] ---
+Writing greeter_server.py
+
+--- cell 40 [stdout] ---
+Writing greeter_client.py
+
+--- cell 42 [stdout] ---
+Сервер запущен, PID 8856
+
+--- cell 45 [stdout] ---
+Overwriting protos/helloworld.proto
+
+--- cell 47 [stdout] ---
+Overwriting greeter_server.py
+
+--- cell 48 [stdout] ---
+Overwriting greeter_client.py
+
+--- cell 51 [stdout] ---
+Writing wrong_type_client.py
+
+--- cell 54 [stdout] ---
+Сервер остановлен, код завершения 1
+
+--- cell 56 [stdout] ---
+Writing protos/stats.proto
+
+--- cell 58 [stdout] ---
+Writing stats_server.py
+
+--- cell 60 [stdout] ---
+Сервер Stats запущен
+
+--- cell 61 [stdout] ---
+ 0.0 с: 5
+
+--- cell 61 [stdout] ---
+ 0.2 с: 4
+--- cell 61 [stdout] ---
+
+ 0.4 с: 3
+
+--- cell 61 [stdout] ---
+ 0.6 с: 2
+ 0.8 с: 1
+
+--- cell 61 [stdout] ---
+ 1.0 с: 0
+
+--- cell 62 [stdout] ---
+Сумма 16.5 из 4 чисел
+
+--- cell 63 [stdout] ---
+  → отправляем 10
+  ← среднее после 1 чисел: 10.0
+
+--- cell 63 [stdout] ---
+  → отправляем 20
+  ← среднее после 2 чисел: 15.0
+
+--- cell 63 [stdout] ---
+  → отправляем 30
+  ← среднее после 3 чисел: 20.0
+
+--- cell 63 [stdout] ---
+  → отправляем 40
+  ← среднее после 4 чисел: 25.0
+
+--- cell 64 [stdout] ---
+20 19 
+--- cell 64 [stdout] ---
+18 17 
+Вызов завершён: StatusCode.CANCELLED
+Ошибка: StatusCode.INVALID_ARGUMENT — start must be >= 0
+
+--- cell 65 [stdout] ---
+Сервер Stats остановлен
+
+--- cell 67 [stdout] ---
+Writing protos/library/v1/library_service.proto
+
+--- cell 68 [stdout] ---
+Countdown: клиент отключился
+
+--- cell 68 [stdout] ---
+['library_pb2.py', 'library_pb2_grpc.py', 'library_service_pb2.py', 'library_service_pb2_grpc.py']
+
+--- cell 69 [stdout] ---
+Writing library_server.py
+
+--- cell 70 [stdout] ---
+Сервер LibraryService запущен
+
+--- cell 72 [stdout] ---
+Solaris — Stanisław Lem
+Метаданные ответа: {'x-request-id': 'req-42', 'x-served-by': 'library-1'}
+
+--- cell 74 [stdout] ---
+id=2: A Brief History of Time
+id=999: NOT_FOUND — Book 999 not found
+id=0: INVALID_ARGUMENT — id must be positive
+
+--- cell 75 [stdout] ---
+1 Solaris
+4 Roadside Picnic
+
+--- cell 77 [stdout] ---
+без токена          0.0 с  UNAUTHENTICATED — Missing or invalid token
+
+--- cell 77 [stdout] ---
+короткий дедлайн    0.5 с  DEADLINE_EXCEEDED — Deadline Exceeded
+BuildReport: клиент больше не ждёт, прекращаем работу
+
+--- cell 77 [stdout] ---
+успех               1.0 с  OK: 4 книги, {'GENRE_SCIENCE': 1, 'GENRE_HISTORY': 1, 'GENRE_FICTION': 2}
+
+--- cell 79 [stdout] ---
+id=1: Solaris
+id=2: A Brief History of Time
+id=3: The Guns of August
+id=4: Roadside Picnic
+id=42: NOT_FOUND
+
+--- cell 81 [stdout] ---
+Сервер LibraryService остановлен
+
+--- cell 83 [stdout] ---
+Writing microservices/protos/recommendations.proto
+
+--- cell 85 [stdout] ---
+Writing microservices/recommendations/recommendations.py
+
+--- cell 87 [stdout] ---
+Writing microservices/recommendations/test_recommendations.py
+
+--- cell 88 [stdout] ---
+Writing microservices/recommendations/requirements.txt
+
+--- cell 90 [stdout] ---
+Writing microservices/marketplace/marketplace.py
+
+--- cell 91 [stdout] ---
+Writing microservices/marketplace/test_marketplace_integration.py
+
+--- cell 92 [stdout] ---
+Writing microservices/marketplace/requirements.txt
+
+--- cell 94 [stdout] ---
+recommendations → ['recommendations_pb2.py', 'recommendations_pb2.pyi', 'recommendations_pb2_grpc.py']
+
+--- cell 94 [stdout] ---
+marketplace → ['recommendations_pb2.py', 'recommendations_pb2.pyi', 'recommendations_pb2_grpc.py']
+
+--- cell 95 [stdout] ---
+Оба сервиса запущены. Документация API: http://127.0.0.1:8000/docs
+
+--- cell 96 [stdout] ---
+200 [{'id': 8, 'title': 'Solaris'}, {'id': 7, 'title': 'Dune'}]
+422 Input should be less than or equal to 10
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Online Books For You</title>
+  </head>
+  <body>
+    <h1>Mystery books you may like</h1>
+    <ul>
+      <li>Murder on the Orient Express</li>
+      <li>The Maltese Falcon</li>
+      <li>The Hound of the Baskervilles</li>
+    </ul>
+  </body>
+</html>
+
+
+--- cell 99 [stdout] ---
+503 {'detail': 'Recommendations service is unavailable'}
+Сервисы остановлены
+
+--- cell 101 [stdout] ---
+Writing microservices/recommendations/Dockerfile
+
+--- cell 102 [stdout] ---
+Writing microservices/marketplace/Dockerfile
+
+--- cell 103 [stdout] ---
+Writing microservices/.dockerignore
+
+--- cell 105 [stdout] ---
+Writing microservices/compose.yaml
+

@@ -1,0 +1,21 @@
+﻿=== 2.1. Поля сообщения Book без знания схемы ===
+поле  1  VARINT  1
+поле  2  LEN     b'Solaris'
+поле  3  LEN     b'\n\x0eStanis\xc5\x82aw Lem\x10\x81\x0f'
+поле  4  VARINT  1
+поле  5  LEN     b'\n\tpublisher\x12\x03MON'
+поле  5  LEN     b'\n\x08language\x12\x02pl'
+поле  6  LEN     b'\x08\x80\x9b\xca\xf8\xfe\xff\xff\xff\xff\x01'
+поле  7  LEN     b'978-0-15-602760-1'
+
+=== 2.1. Вложенное сообщение автора ===
+  поле  1  LEN     b'Stanis\xc5\x82aw Lem'
+  поле  2  VARINT  1921
+
+=== 2.2. Varint, zigzag и упакованные списки ===
+a = 150                   3 байт: 08 96 01
+b = 'testing'             9 байт: 12 07 74 65 73 74 69 6e 67
+negative = -1 (int32)    11 байт: 18 ff ff ff ff ff ff ff ff ff 01
+zigzag = -1 (sint32)      2 байт: 20 01
+zigzag = 1 (sint32)       2 байт: 20 02
+nums = [1, 2, 300]        6 байт: 2a 04 01 02 ac 02

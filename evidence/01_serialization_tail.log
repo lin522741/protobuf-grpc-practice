@@ -1,0 +1,12 @@
+﻿birth_year задано? False
+birth_year задано после присваивания 0? True
+ValueError: Field library.v1.Book.title does not have presence.
+
+=== 1.7. oneof и проверка типов ===
+Задано: isbn
+Задано: ebook_url | isbn теперь: ''
+                      '1' -> TypeError: 'str' object cannot be interpreted as an integer
+   1180591620717411303424 -> ValueError: Value out of range: 1180591620717411303424
+                      1.5 -> TypeError: 'float' object cannot be interpreted as an integer
+TypeError: Fail to convert to Timestamp. Expected a datetime object got Timestamp
+published_at после CopyFrom: 1970-01-01 00:00:00

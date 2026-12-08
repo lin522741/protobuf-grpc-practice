@@ -1,0 +1,6 @@
+grpcio>=1.69
+grpcio-tools>=1.69
+grpcio-reflection>=1.69
+fastapi[standard]>=0.115
+pytest>=8.0
+requests>=2.32

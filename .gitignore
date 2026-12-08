@@ -1,0 +1,23 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Сгенерированный из .proto код (создаётся scripts/generate.*)
+gen/
+*_pb2.py
+*_pb2.pyi
+*_pb2_grpc.py
+
+# Рабочий каталог, который создаёт борд при выполнении
+notebook/grpc_practice/
+
+# Python / pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE и системные файлы
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

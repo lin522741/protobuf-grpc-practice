@@ -1,0 +1,29 @@
+﻿LibraryService listening on 50052
+
+=== 5.1. Метаданные ===
+Solaris — Stanisław Lem
+Метаданные ответа: {'x-request-id': 'req-42', 'x-served-by': 'library-1'}
+
+=== 5.2. Коды статуса ===
+id=2: A Brief History of Time
+id=999: NOT_FOUND — Book 999 not found
+id=0: INVALID_ARGUMENT — id must be positive
+
+=== 5.2. Серверный поток с фильтром: только фантастика ===
+1 Solaris
+4 Roadside Picnic
+
+=== 5.3. Токен в метаданных и дедлайны ===
+без токена          0.0 с  UNAUTHENTICATED — Missing or invalid token
+короткий дедлайн    0.5 с  DEADLINE_EXCEEDED — Deadline Exceeded
+BuildReport: клиент больше не ждёт, прекращаем работу
+успех               1.0 с  OK: 4 книги, {'GENRE_SCIENCE': 1, 'GENRE_HISTORY': 1, 'GENRE_FICTION': 2}
+
+=== 5.4. Асинхронный клиент grpc.aio ===
+id=1: Solaris
+id=2: A Brief History of Time
+id=3: The Guns of August
+id=4: Roadside Picnic
+id=42: NOT_FOUND
+
+Сервер LibraryService остановлен

@@ -1,0 +1,189 @@
+﻿python.exe : [NbConvertApp] Converting notebook Protobuf_gRPC_practice_local.ipynb to notebook
+所在位置 行:1 字符: 133
++ ... NG="utf-8"; & "$root\.venv\Scripts\python.exe" -m nbconvert --to note ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([NbConvertApp] ...ynb to notebook:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[NbConvertApp] ERROR | Notebook JSON is invalid: Additional properties are not allowed ('execution_count', 'outputs' we
+re unexpected)
+
+Failed validating 'additionalProperties' in markdown_cell:
+
+On instance['cells'][0]:
+{'cell_type': 'markdown',
+ 'execution_count': None,
+ 'id': 'bcdd2692',
+ 'metadata': {'id': 'bcdd2692'},
+ 'outputs': ['...0 outputs...'],
+ 'source': '# Protocol Buffers и gRPC на практике\n'
+           '\n'
+           '**Дисциплина:** Программи...'}
+C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\zmq\_future.py:718: Runt
+imeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additi
+onal selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPol
+icy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) i
+s sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned C
+urveZMQ keys to enable transport encryption.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\__main
+__.py", line 5, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\jupyter_core\app
+lication.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\traitlets\config
+\application.py", line 1080, in launch_instance
+    app.start()
+    ~~~~~~~~~^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\nbconv
+ertapp.py", line 420, in start
+    self.convert_notebooks()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\nbconv
+ertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\nbconv
+ertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        notebook_filename, resources, input_buffer=input_buffer
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\nbconv
+ertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        notebook_filename, resources=resources
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\export
+ers\exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\export
+ers\exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        nbformat.read(file_stream, as_version=4), resources=resources, **kw
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\export
+ers\notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\export
+ers\exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\export
+ers\exporter.py", line 353, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+                ~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\prepro
+cessors\base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\prepro
+cessors\execute.py", line 103, in preprocess
+    self.preprocess_cell(cell, resources, index)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbconvert\prepro
+cessors\execute.py", line 124, in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\jupyter_core\uti
+ls\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\lhy05\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib
+\asyncio\base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbclient\client.
+py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\lhy05\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\nbclient\client.
+py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+b = library_pb2.Book(title="Solaris", isbn="978-0-15-602760-1")
+print("Задано:", b.WhichOneof("source"))
+b.ebook_url = "https://example.com/solaris.epub"
+print("Задано:", b.WhichOneof("source"), "| isbn теперь:", repr(b.isbn))
+
+# Типы проверяются при присваивании
+for value in ("1", 2**70, 1.5):
+    try:
+        b.id = value
+    except (TypeError, ValueError) as error:
+        print(f"{value!r:>25} → {type(error).__name__}: {error}")
+
+# Поле-сообщение нельзя присвоить целиком
+from google.protobuf.timestamp_pb2 import Timestamp
+try:
+    b.published_at = Timestamp()
+except AttributeError as error:
+    print("AttributeError:", error)
+b.published_at.CopyFrom(Timestamp(seconds=0))   # так правильно
+print(b.published_at.ToDatetime())
+------------------
+
+----- stdout -----
+Задано: isbn
+Задано: ebook_url | isbn теперь: ''
+                      '1' → TypeError: 'str' object cannot be interpreted as an integer
+   1180591620717411303424 → ValueError: Value out of range: 1180591620717411303424
+                      1.5 → TypeError: 'float' object cannot be interpreted as an integer
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mTypeError[39m                                 Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[10][39m[32m, line 17[39m
+[32m     13[39m [38;5;66;03m# Поле-сообщение нельзя присвоить целиком[39;00m
+[32m     14[39m [38;5;28;01mfrom[39;00m google.protobuf.timestamp_pb2 [38;5;28;01mimport[39;00m Timestamp
+[32m     15[39m [38;5;28;01mtry[39;00m:
+[32m     16[39m     b.published_at = Timestamp()
+[32m---> [39m[32m17[39m [38;5;28;01mexcept[39;00m AttributeError [38;5;28;01mas[39;00m error:
+[32m     18[39m     print([33m"AttributeError:"[39m, error)
+[32m     19[39m b.published_at.CopyFrom(Timestamp(seconds=[32m0[39m))   [38;5;66;03m# так правильно[39;00m
+[32m     20[39m print(b.published_at.ToDatetime())
+
+[36mFile [39m[32m~\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\google\protobuf\i
+nternal\well_known_types.py:301[39m, in [36mTimestamp._internal_assign[39m[34m(self, dt)[39m
+[32m    300[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_internal_assign[39m([38;5;28mself[39m, dt):
+[32m--> [39m[32m301[39m   [30;43mself[39;49m[30;43m.[39;49m[30;43mFromDatetime[39;49m[30;43m([39;49m[30;43
+mdt[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\Doubao\chats\2026-12-08\new-chat\protobuf-grpc-practice\.venv\Lib\site-packages\google\protobuf\i
+nternal\well_known_types.py:284[39m, in [36mTimestamp.FromDatetime[39m[34m(self, dt)[39m
+[32m    274[39m [38;5;66;03m# Using this guide: http://wiki.python.org/moin/WorkingWithTime[39;00m
+[32m    275[39m [38;5;66;03m# And this conversion guide: http://docs.python.org/library/time.html[39;00m
+[32m    276[39m 
+[32m   (...)[39m[32m    279[39m [38;5;66;03m# struct_time to long, the source date in UTC, and so it follows that 
+the[39;00m
+[32m    280[39m [38;5;66;03m# correct transformation is calendar.timegm()[39;00m
+[32m    281[39m [38;5;28;01mif[39;00m [38;5;28mtype[39m(dt).[34m__name__[39m != [33m'[39m[33mdatetime[39m[
+33m'[39m [38;5;129;01mand[39;00m [38;5;129;01mnot[39;00m [38;5;28misinstance[39m(
+[32m    282[39m     dt, datetime.datetime
+[32m    283[39m ):
+[32m--> [39m[32m284[39m   [38;5;28;01mraise[39;00m [38;5;167;01mTypeError[39;00m(
+[32m    285[39m       [33m'[39m[33mFail to convert to Timestamp. Expected a datetime object [39m[33m'[39m
+[32m    286[39m       [33m'[39m[33mgot [39m[38;5;132;01m{0}[39;00m[33m'[39m.format([38;5;28mtype[39m(dt).[
+34m__name__[39m)
+[32m    287[39m   )
+[32m    288[39m [38;5;28;01mtry[39;00m:
+[32m    289[39m   seconds = calendar.timegm(dt.utctimetuple())
+
+[31mTypeError[39m: Fail to convert to Timestamp. Expected a datetime object got Timestamp
+

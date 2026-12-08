@@ -1,0 +1,28 @@
+﻿=== GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 ===
+HTTP 200
+[{"id":8,"title":"Solaris"},{"id":6,"title":"Ender's Game"}]
+
+=== GET /api/v1/recommendations?user_id=7&category=self_help&max_results=3 ===
+[{"id":9,"title":"The 7 Habits of Highly Effective People"},{"id":11,"title":"Man's Search for Meaning"},{"id":10,"title":"How to Win Friends and Influence People"}]
+
+=== GET /api/v1/recommendations?user_id=1&max_results=50 (валидация FastAPI) ===
+HTTP 422
+
+
+=== GET / (HTML) ===
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Online Books For You</title>
+  </head>
+  <body>
+    <h1>Mystery books you may like</h1>
+    <ul>
+      <li>The Name of the Rose</li>
+      <li>Murder on the Orient Express</li>
+      <li>The Maltese Falcon</li>
+    </ul>
+  </body>
+</html>
+
