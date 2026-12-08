@@ -1,4 +1,4 @@
-# Protocol Buffers и gRPC на практике — локальная версия
+﻿# Protocol Buffers и gRPC на практике — локальная версия
 
 Практикум по дисциплине «Программирование на Python» (лекция 2 «Микросервисы.
 Проектирование веб-сервисов»), перенесённый из Google Colab в локальное окружение
@@ -26,7 +26,7 @@
 ### Windows (PowerShell)
 
 ```powershell
-git clone <URL этого репозитория>
+git clone https://github.com/lin522741/protobuf-grpc-practice.git
 cd protobuf-grpc-practice
 
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
@@ -37,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 ### Linux / macOS
 
 ```bash
-git clone <URL этого репозитория>
+git clone https://github.com/lin522741/protobuf-grpc-practice.git
 cd protobuf-grpc-practice
 
 chmod +x scripts/*.sh

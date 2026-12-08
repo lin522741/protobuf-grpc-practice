@@ -1,4 +1,4 @@
-# Отчёт: развёртывание и работа сервиса
+﻿# Отчёт: развёртывание и работа сервиса
 
 Практикум **«Protocol Buffers и gRPC на практике»** (дисциплина «Программирование на
 Python», практика к лекции 2 «Микросервисы. Проектирование веб-сервисов»).
@@ -751,7 +751,7 @@ cell 99: 503 {'detail': 'Recommendations service is unavailable'}
 ## 13. Как воспроизвести
 
 ```powershell
-git clone <URL репозитория>
+git clone https://github.com/lin522741/protobuf-grpc-practice.git
 cd protobuf-grpc-practice
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1      # venv + зависимости + генерация
 
