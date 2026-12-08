@@ -1,4 +1,4 @@
-# Локальный запуск двух микросервисов без Docker (Windows / PowerShell).
+﻿# Локальный запуск двух микросервисов без Docker (Windows / PowerShell).
 # Recommendations слушает 50051, Marketplace — http://127.0.0.1:8000
 # Остановка — Ctrl+C в этом окне (или закройте окно).
 $ErrorActionPreference = "Stop"

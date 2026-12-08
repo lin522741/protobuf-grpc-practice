@@ -1,4 +1,4 @@
-# Проверка работающего сервиса (Windows / PowerShell).
+﻿# Проверка работающего сервиса (Windows / PowerShell).
 # Предполагается, что Marketplace уже запущен (scripts/run_microservices.ps1,
 # docker compose up или uvicorn вручную).
 param(

@@ -1,4 +1,4 @@
-# Подготовка окружения (Windows / PowerShell): venv + зависимости + генерация кода.
+﻿# Подготовка окружения (Windows / PowerShell): venv + зависимости + генерация кода.
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot

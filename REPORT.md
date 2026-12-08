@@ -532,6 +532,19 @@ cd ..\marketplace; ..\..\.venv\Scripts\python.exe -m pytest -q test_marketplace_
 проверки кодов ошибок: `INVALID_ARGUMENT` при `max_results=0` и при незаданной
 категории, `NOT_FOUND` при неизвестном значении enum.
 
+Те же проверки автоматизированы в `scripts/smoke_test.ps1` (запросы к API + оба набора
+тестов); на локальном стенде скрипт завершился успешно:
+
+```
+=== Валидация FastAPI: max_results=50 -> 422 ===
+422 Unprocessable Entity
+=== Схема OpenAPI: список путей ===
+/api/v1/recommendations
+=== Тесты ===
+5 passed in 0.42s
+2 passed in 0.19s
+```
+
 ### 9.4. Отказ зависимого сервиса
 
 Останавливаем Recommendations и повторяем запрос — Marketplace не падает:

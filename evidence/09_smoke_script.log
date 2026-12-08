@@ -1,0 +1,49 @@
+﻿
+=== GET /api/v1/recommendations (science_fiction, 2 книги) ===
+
+id title  
+-- -----  
+ 8 Solaris
+ 7 Dune   
+
+
+
+=== GET /api/v1/recommendations (self_help, 3 книги) ===
+
+id title                                  
+-- -----                                  
+10 How to Win Friends and Influence People
+ 9 The 7 Habits of Highly Effective People
+11 Man's Search for Meaning               
+
+
+
+=== Валидация FastAPI: max_results=50 -> 422 ===
+422 Unprocessable Entity
+
+=== Главная страница GET / ===
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Online Books For You</title>
+  </head>
+  <body>
+    <h1>Mystery books you may like</h1>
+    <ul>
+      <li>The Name of the Rose</li>
+      <li>Murder on the Orient Express</li>
+      <li>The Maltese Falcon</li>
+    </ul>
+  </body>
+</html>
+
+
+=== Схема OpenAPI: список путей ===
+/api/v1/recommendations
+
+=== Тесты ===
+.....                                                                    [100%]
+5 passed in 0.42s
+..                                                                       [100%]
+2 passed in 0.19s

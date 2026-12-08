@@ -1,4 +1,4 @@
-# Генерация Python-кода из .proto (Windows / PowerShell)
+﻿# Генерация Python-кода из .proto (Windows / PowerShell)
 #   protos/      -> gen/                              (части 1-5)
 #   microservices/protos -> microservices/<service>/  (часть 6)
 $ErrorActionPreference = "Stop"
